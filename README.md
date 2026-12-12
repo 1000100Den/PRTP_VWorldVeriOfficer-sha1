@@ -1,0 +1,2 @@
+# PRTP_VWorldVeriOfficer-sha1
+SPCHabitatsGen4VRC_Unity向けのワールド設定フォーマットのバリデーター(sha1ミラー)
