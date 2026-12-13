@@ -1,19 +1,56 @@
 # PRTP_VWorldVeriOfficer
 
-ワールド設定フォーマットのバリデーター（ワールド側のみ）。対象はスペースコロニー生成物の受け渡しメタデータ `colony.colony.json`（境界仕様v0.1のサイドカーJSON）で、設定ファイルの不整合をUnityエディタを開く前に検出できるようにする。アバター側は今回対象外。
+Unity を開く前に、スペースコロニーのモデル `colony.fbx` に付属する UTF-8 JSON
+`colony.colony.json` を検証する CLI です。[境界仕様 v0.1](docs/format-spec.md)
+に従い、生成来歴、座標系、モジュール、マテリアル、スポーン、コライダー、
+ゾーン、重力、ライト、ワールド設定ヒントを読み取ります。
 
-対象フォーマットの仕様は [docs/format-spec.md](docs/format-spec.md) が正本。静的検証で検出できる範囲には限界があり、エディタ上でのみ判明する不整合（参照先アセットの実在、SDK側の制約等）は本ツールでは検出できない。
+## 使い方
 
-## 状態
+Python 3.12 で動作確認済みです。実行時は標準ライブラリだけを使います。
+リポジトリのルートで、検証するファイルを指定してください。
 
-ChatGPT Plus無料トライアルのCodex課題として実施中。詳細は [docs/brief.md](docs/brief.md) を参照。
+```bash
+python -m src.world_rules colony.colony.json
+```
+
+正常なら終了コード 0、不整合があれば 1 を返します。ファイルは変更しません。
+標準出力には違反ごとにエラー種別、JSON パス、期待値、実測値を表示します。
+
+```console
+$ python -m src.world_rules tests/fixtures/invalid/invalid-08-budget-exceeded.json
+budget-exceeded $.expected.triangleCount expected='<= 150000' actual=150001
+```
+
+メジャー 0 のうちマイナーが 1 より新しい場合は標準エラーに警告を出します。
+警告だけなら終了コードは 0 です。トップレベルの未知フィールドは無視します。
+既知オブジェクト内の未知キーは、コライダーの種類に不要なフィールドなど
+仕様上の例外を除いてエラーになります。
+
+## 検証範囲
+
+必須項目、型、範囲、ID の重複、参照先、鏡像名、性能予算を確認します。
+スポーンは 2 件以上必要で、各位置が少なくとも 1 つのゾーンの境界内
+（境界面を含む）にあるかを調べます。リスポーン高さは全体の最小 Y 座標より
+5 m 以上下である必要があります。
+
+設定単体の静的検証には限界があります。実際の床や頭上の空間、アセットの実在、
+FBX とハッシュの一致、Unity や SDK 上でのみ判明する不整合は検出できません。
+仕様 §14 の未定事項には独自の制約を加えません。アバター設定は対象外です。
 
 ## 検証コマンド
+
+セットアップ時に pytest をインストールします（確認環境は pytest 8.4.2）。
+以降はネットワーク接続なしで実行できます。
 
 ```bash
 python -m pytest -q
 ```
 
+[検証基盤](src/validator_core.py) が JSON の読み込み、エラー収集、CLI を担当し、
+[ワールド規則](src/world_rules.py) が仕様固有の制約を定義します。
+テストは[異常系の一覧](tests/fixtures/invalid/manifest.md)から期待コードとパスを読み取ります。
+
 ## ライセンス
 
-MIT License（[LICENSE](LICENSE) 参照）
+[MIT License](LICENSE)
