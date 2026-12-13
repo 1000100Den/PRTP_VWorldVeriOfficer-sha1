@@ -1,7 +1,7 @@
 # PRTP_VWorldVeriOfficer
 
 Unity を開く前に、スペースコロニーのモデル `colony.fbx` に付属する UTF-8 JSON
-`colony.colony.json` を検証する CLI です。[境界仕様 v0.1](docs/format-spec.md)
+`colony.colony.json` を検証する CLI です。[境界仕様 v0.2](docs/format-spec.md)
 に従い、生成来歴、座標系、モジュール、マテリアル、スポーン、コライダー、
 ゾーン、重力、ライト、ワールド設定ヒントを読み取ります。
 
@@ -19,20 +19,19 @@ python -m src.world_rules colony.colony.json
 
 ```console
 $ python -m src.world_rules tests/fixtures/invalid/invalid-08-budget-exceeded.json
-budget-exceeded $.expected.triangleCount expected='<= 150000' actual=150001
+budget-exceeded $.expected.triangles expected='<= 150000' actual=150001
 ```
 
-メジャー 0 のうちマイナーが 1 より新しい場合は標準エラーに警告を出します。
+メジャー 0 のうちマイナーが 2 より新しい場合は標準エラーに警告を出します。
 警告だけなら終了コードは 0 です。トップレベルの未知フィールドは無視します。
-既知オブジェクト内の未知キーは、コライダーの種類に不要なフィールドなど
-仕様上の例外を除いてエラーになります。
+生成パラメーターとエクスポート設定の内部を除き、既知オブジェクトの未知キーはエラーです。
 
 ## 検証範囲
 
-必須項目、型、範囲、ID の重複、参照先、鏡像名、性能予算を確認します。
-スポーンは 2 件以上必要で、各位置が少なくとも 1 つのゾーンの境界内
-（境界面を含む）にあるかを調べます。リスポーン高さは全体の最小 Y 座標より
-5 m 以上下である必要があります。
+通常モデルでは +Z 軸のリング形状、材質参照、性能予算、ゾーンと歩行床を検査します。
+スポーンは2件以上で、各点は全体の bounds 内かつ高さ 0〜0.5 m にあり、回転は単位四元数です。
+リスポーン高さは bounds の最小 Y から 10 m 引いて求めます。
+`golden.fbx` は座標照合用で、マーカーを5点以上必要とします。
 
 設定単体の静的検証には限界があります。実際の床や頭上の空間、アセットの実在、
 FBX とハッシュの一致、Unity や SDK 上でのみ判明する不整合は検出できません。
