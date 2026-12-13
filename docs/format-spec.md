@@ -72,7 +72,7 @@ spawns、zones、colliders は空配列でよい。§12のリング・歩行・�
 ## 12. 通常モデルの相互制約
 
 - bounds は X 原点対称、外半径 a = max.x は400〜900 m、min.y < 0。
-  Blender のチューブ半径 t = 0.073a、R = a − t に従い、Z 両端は ±t 内
+  太陽電池パネルと反射板を含められるよう、Z 両端は structures の有無や値にかかわらず −0.4a 以上 +0.55a 以下
   （丸め許容 1e-6 m）。FBX の全頂点は検査しない。
 - ゾーン1件以上、walkable が true の mesh 1件以上、スポーン2件以上。
   各スポーンは bounds 内かつ 0 ≤ y ≤ 0.5。境界を含む。
@@ -90,6 +90,8 @@ zone-count、missing-walkable、marker-count は各件数不足を示す。
 ## 14. 未決事項と出典
 
 生成オプションの内部整合や FBX 実測値と expected の一致は判定しない。
-正常例3件と golden.colony.json は
+既存の正常例3件と golden.colony.json は
 [Unity 側の受入例](https://github.com/1000100Den/SPCHabitatsGen4VRC_Unity-sha1/tree/24eda5c882110535139776da23f135e0d38ca775/tests/fixtures/valid)
-から取得した（MIT、Copyright (c) 2026 Paratap）。異常例は標準例から反復する壁を省いて作成した。
+から取得した（MIT、Copyright (c) 2026 Paratap）。異常例01〜18は標準例から反復する壁を省いて作成した。
+構造込みの正常例04は外半径400 mの例から反復する壁とブロックのコライダーを省き、
+structures を true にして実測の bounds を適用した。異常例19はその max.z だけを 221 m に変更した。

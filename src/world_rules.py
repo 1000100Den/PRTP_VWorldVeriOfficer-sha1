@@ -151,11 +151,12 @@ def geometry(report, data, golden):
     if not 400 <= high[0] <= 900:
         report.error("value-out-of-range", "$.bounds.max[0]", "[400, 900]", high[0])
     else:
-        # Blender model.Params uses 0.073 times the outer radius.
-        thickness = high[0] * 0.073
+        # Allow for solar panels on -Z and the reflector on +Z.
+        outer_radius = high[0]
+        z_min, z_max = -0.4 * outer_radius, 0.55 * outer_radius
         for key, z in (("min", low[2]), ("max", high[2])):
-            if abs(z) > thickness + 1e-6:
-                report.error("value-out-of-range", f"$.bounds.{key}[2]", f"abs <= {thickness}", z)
+            if not z_min - 1e-6 <= z <= z_max + 1e-6:
+                report.error("value-out-of-range", f"$.bounds.{key}[2]", f"[{z_min}, {z_max}]", z)
 
     height = respawn_height(box)
     if height >= -5:

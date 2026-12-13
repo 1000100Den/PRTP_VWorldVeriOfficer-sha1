@@ -1,6 +1,6 @@
 # 異常系フィクスチャ manifest
 
-通常モデルの標準例から反復する壁を省き、各例に違反を1つだけ入れた。コード・パス・期待値・実測値を検査する。
+異常例01〜18は標準例、19は構造込みの正常例04を基に、各例に違反を1つだけ入れた。コード・パス・期待値・実測値を検査する。
 エラー報告には種別コード、JSONパス、期待値と実測値の対比が含まれること（format-spec.md §13）。
 
 | ファイル | 検出されるべきエラー種別 | 違反箇所（JSONパス） | 違反内容 |
@@ -23,3 +23,4 @@
 | invalid-16-spawn-count.json | `spawn-count` | `$.spawns` | スポーン1件 |
 | invalid-17-material-count-budget.json | `budget-exceeded` | `$.materials` | 材質9件 |
 | invalid-18-root.json | `invalid-value` | `$.root` | 固定ルート名違反 |
+| invalid-19-z-max.json | `value-out-of-range` | `$.bounds.max[2]` | 構造込みで外半径400 mのZ上限220 mを超過 |
