@@ -27,8 +27,8 @@ def run_cli(path):
 
 
 def test_fixture_coverage():
-    assert len(VALID) == 3
-    assert len(CASES) == 18
+    assert len(VALID) == 4
+    assert len(CASES) == 19
     assert sorted(name for name, _, _ in CASES) == sorted(p.name for p in INVALID.glob("*.json"))
 
 
@@ -86,11 +86,18 @@ def test_outside_deck(world, position):
 
 
 @pytest.mark.parametrize("key,index,value", [
-    ("min", 0, -649), ("min", 1, 0), ("min", 2, -48), ("max", 2, 48),
+    ("min", 0, -649), ("min", 1, 0), ("min", 2, -260.001), ("max", 2, 357.501),
 ])
 def test_ring(world, key, index, value):
     world["bounds"][key][index] = value
     assert any(f"$.bounds.{key}[{index}]" in e for e in check(world).errors)
+
+
+def test_z_limits_inclusive(world):
+    # Outer radius 650 m, no structures flag.
+    world["bounds"]["min"][2] = -260
+    world["bounds"]["max"][2] = 357.5
+    assert not check(world).errors
 
 
 def test_new_minor(world):

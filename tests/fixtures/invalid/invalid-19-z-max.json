@@ -1,0 +1,48 @@
+{
+  "schema": "space-colony-boundary",
+  "schemaVersion": "0.2.0",
+  "root": "COLONY_ROOT",
+  "gravityMode": "unity-down",
+  "modelFile": "colony.fbx",
+  "modelSha256": "aa62dc5a74c44a3256629bec7475ebcaf298e19b687da256c67a5cde8fffb76d",
+  "generation": {"generator": "SPCHabitatsGen4VRC_Blender", "version": "0.2.0", "blenderVersion": "4.x", "seed": 7, "parameters": {"outerRadius": 400, "structures": true, "seed": 7, "density": 0.6, "minHeight": 4, "maxHeight": 12}, "exporter": {"filepath": "colony.fbx", "check_existing": false, "axis_forward": "Y", "axis_up": "Z", "global_scale": 1.0, "apply_unit_scale": true, "apply_scale_options": "FBX_SCALE_UNITS", "use_space_transform": true, "bake_space_transform": false, "bake_anim": false, "mesh_smooth_type": "OFF", "use_triangles": true, "colors_type": "LINEAR", "path_mode": "RELATIVE", "embed_textures": false}},
+  "modules": [
+    {"id": "MOD_DECK_00", "position": [262.1951944639718, 108.60480553602815, 0], "material": "MAT_DECK", "triangles": 64},
+    {"id": "INT_HULL_00", "position": [262.1951944639718, 108.60480553602815, 0], "material": "MAT_HULL", "triangles": 3328},
+    {"id": "MOD_BLOCK_00", "position": [262.1951944639718, 108.60480553602815, 0], "material": "MAT_BLOCK", "triangles": 300},
+    {"id": "MOD_DECK_01", "position": [262.19519446397186, 632.9951944639718, 0], "material": "MAT_DECK", "triangles": 64},
+    {"id": "INT_HULL_01", "position": [262.19519446397186, 632.9951944639718, 0], "material": "MAT_HULL", "triangles": 3328},
+    {"id": "MOD_BLOCK_01", "position": [262.19519446397186, 632.9951944639718, 0], "material": "MAT_BLOCK", "triangles": 252},
+    {"id": "MOD_DECK_02", "position": [-262.1951944639718, 632.995194463972, 0], "material": "MAT_DECK", "triangles": 64},
+    {"id": "INT_HULL_02", "position": [-262.1951944639718, 632.995194463972, 0], "material": "MAT_HULL", "triangles": 3328},
+    {"id": "MOD_BLOCK_02", "position": [-262.1951944639718, 632.995194463972, 0], "material": "MAT_BLOCK", "triangles": 204},
+    {"id": "MOD_DECK_03", "position": [-262.1951944639719, 108.60480553602827, 0], "material": "MAT_DECK", "triangles": 64},
+    {"id": "INT_HULL_03", "position": [-262.1951944639719, 108.60480553602827, 0], "material": "MAT_HULL", "triangles": 3328},
+    {"id": "MOD_BLOCK_03", "position": [-262.1951944639719, 108.60480553602827, 0], "material": "MAT_BLOCK", "triangles": 240}
+  ],
+  "colliders": [
+    {"id": "COL_FLOOR_00", "position": [262.1951944639718, 108.60480553602815, 0], "type": "mesh", "walkable": true, "triangles": 64},
+    {"id": "COL_FLOOR_01", "position": [262.19519446397186, 632.9951944639718, 0], "type": "mesh", "walkable": true, "triangles": 64},
+    {"id": "COL_FLOOR_02", "position": [-262.1951944639718, 632.995194463972, 0], "type": "mesh", "walkable": true, "triangles": 64},
+    {"id": "COL_FLOOR_03", "position": [-262.1951944639719, 108.60480553602827, 0], "type": "mesh", "walkable": true, "triangles": 64}
+  ],
+  "zones": [
+    {"id": "ZONE_00", "position": [262.1951944639718, 108.60480553602815, 0]},
+    {"id": "ZONE_01", "position": [262.19519446397186, 632.9951944639718, 0]},
+    {"id": "ZONE_02", "position": [-262.1951944639718, 632.995194463972, 0]},
+    {"id": "ZONE_03", "position": [-262.1951944639719, 108.60480553602827, 0]}
+  ],
+  "spawns": [
+    {"id": "SPAWN_00", "position": [-4.551314538994777, 0.1, 0], "rotation": [0, 0, 0, 1]},
+    {"id": "SPAWN_01", "position": [4.551314538994777, 0.1, 0], "rotation": [0, 0, 0, 1]}
+  ],
+  "markers": [],
+  "materials": [
+    {"id": "MAT_DECK", "color": [0.45, 0.5, 0.55], "shader": "unlit", "vertexColor": "AO", "doubleSided": false},
+    {"id": "MAT_HULL", "color": [0.72, 0.78, 0.8], "shader": "unlit", "vertexColor": "AO", "doubleSided": false},
+    {"id": "MAT_BLOCK", "color": [0.52, 0.64, 0.73], "shader": "unlit", "vertexColor": "AO", "doubleSided": false}
+  ],
+  "textures": [],
+  "expected": {"objects": 23, "triangles": 14564, "renderers": 12, "slots": 12, "materials": 3, "colliderTriangles": 256, "largestProxy": 64},
+  "bounds": {"min": [-400.0, -29.2, -138.4], "max": [400.0, 770.8, 221]}
+}
