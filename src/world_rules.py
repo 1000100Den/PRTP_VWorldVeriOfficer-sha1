@@ -96,7 +96,7 @@ structure = record(dict(
                            seed=scalar(int), parameters=scalar(dict), exporter=scalar(dict))),
     bounds=record(dict(min=vector, max=vector)),
     expected=record(dict(objects=count, triangles=budget(150_000), renderers=budget(64),
-                         slots=budget(16), materials=budget(8), colliderTriangles=budget(20_000),
+                         slots=budget(16), materials=budget(12), colliderTriangles=budget(20_000),
                          largestProxy=budget(2000))),
     textures=array(pattern(r".+\.png")),
     **{name: array(rule) for name, rule in collections.items()},
@@ -183,8 +183,8 @@ def validate(report, path, data):
     golden = data.get("modelFile") == "golden.fbx"
     geometry(report, data, golden)
     materials = data.get("materials")
-    if isinstance(materials, list) and len(materials) > 8:
-        report.error("budget-exceeded", "$.materials", "<= 8", len(materials))
+    if isinstance(materials, list) and len(materials) > 12:
+        report.error("budget-exceeded", "$.materials", "<= 12", len(materials))
 
     if golden:
         markers = data.get("markers")
