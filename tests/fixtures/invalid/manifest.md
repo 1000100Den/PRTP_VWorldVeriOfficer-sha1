@@ -21,6 +21,6 @@
 | invalid-14-schema-version-major.json | `unsupported-version` | `$.schemaVersion` | メジャー違い |
 | invalid-15-model-hash-format.json | `invalid-format` | `$.modelSha256` | SHA256桁数不足 |
 | invalid-16-spawn-count.json | `spawn-count` | `$.spawns` | スポーン1件 |
-| invalid-17-material-count-budget.json | `budget-exceeded` | `$.materials` | 材質9件 |
+| invalid-17-material-count-budget.json | `budget-exceeded` | `$.materials` | 材質13件 |
 | invalid-18-root.json | `invalid-value` | `$.root` | 固定ルート名違反 |
 | invalid-19-z-max.json | `value-out-of-range` | `$.bounds.max[2]` | 構造込みで外半径400 mのZ上限220 mを超過 |

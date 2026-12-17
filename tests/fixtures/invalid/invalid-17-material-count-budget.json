@@ -5,52 +5,474 @@
   "gravityMode": "unity-down",
   "modelFile": "colony.fbx",
   "modelSha256": "7b26733b384fe7222a9da7d8579d3a2cabaa9f2955b82e119fd2134232daa355",
-  "generation": {"generator": "SPCHabitatsGen4VRC_Blender", "version": "0.2.0", "blenderVersion": "4.x", "seed": 42, "parameters": {"outerRadius": 650, "seed": 42, "density": 0.6, "minHeight": 4, "maxHeight": 12}, "exporter": {"filepath": "colony.fbx", "check_existing": false, "axis_forward": "Y", "axis_up": "Z", "global_scale": 1.0, "apply_unit_scale": true, "apply_scale_options": "FBX_SCALE_UNITS", "use_space_transform": true, "bake_space_transform": false, "bake_anim": false, "mesh_smooth_type": "OFF", "use_triangles": true, "colors_type": "LINEAR", "path_mode": "RELATIVE", "embed_textures": false}},
+  "generation": {
+    "generator": "SPCHabitatsGen4VRC_Blender",
+    "version": "0.2.0",
+    "blenderVersion": "4.x",
+    "seed": 42,
+    "parameters": {
+      "outerRadius": 650,
+      "seed": 42,
+      "density": 0.6,
+      "minHeight": 4,
+      "maxHeight": 12
+    },
+    "exporter": {
+      "filepath": "colony.fbx",
+      "check_existing": false,
+      "axis_forward": "Y",
+      "axis_up": "Z",
+      "global_scale": 1.0,
+      "apply_unit_scale": true,
+      "apply_scale_options": "FBX_SCALE_UNITS",
+      "use_space_transform": true,
+      "bake_space_transform": false,
+      "bake_anim": false,
+      "mesh_smooth_type": "OFF",
+      "use_triangles": true,
+      "colors_type": "LINEAR",
+      "path_mode": "RELATIVE",
+      "embed_textures": false
+    }
+  },
   "modules": [
-    {"id": "MOD_DECK_00", "position": [426.0671910039541, 176.48280899604572, 0], "material": "MAT_DECK", "triangles": 64},
-    {"id": "INT_HULL_00", "position": [426.0671910039541, 176.48280899604572, 0], "material": "MAT_HULL", "triangles": 3328},
-    {"id": "MOD_BLOCK_00", "position": [426.0671910039541, 176.48280899604572, 0], "material": "MAT_BLOCK", "triangles": 192},
-    {"id": "MOD_DECK_01", "position": [426.06719100395424, 1028.617191003954, 0], "material": "MAT_DECK", "triangles": 64},
-    {"id": "INT_HULL_01", "position": [426.06719100395424, 1028.617191003954, 0], "material": "MAT_HULL", "triangles": 3328},
-    {"id": "MOD_BLOCK_01", "position": [426.06719100395424, 1028.617191003954, 0], "material": "MAT_BLOCK", "triangles": 240},
-    {"id": "MOD_DECK_02", "position": [-426.0671910039541, 1028.6171910039543, 0], "material": "MAT_DECK", "triangles": 64},
-    {"id": "INT_HULL_02", "position": [-426.0671910039541, 1028.6171910039543, 0], "material": "MAT_HULL", "triangles": 3328},
-    {"id": "MOD_BLOCK_02", "position": [-426.0671910039541, 1028.6171910039543, 0], "material": "MAT_BLOCK", "triangles": 216},
-    {"id": "MOD_DECK_03", "position": [-426.0671910039543, 176.4828089960459, 0], "material": "MAT_DECK", "triangles": 64},
-    {"id": "INT_HULL_03", "position": [-426.0671910039543, 176.4828089960459, 0], "material": "MAT_HULL", "triangles": 3328},
-    {"id": "MOD_BLOCK_03", "position": [-426.0671910039543, 176.4828089960459, 0], "material": "MAT_BLOCK", "triangles": 300}
+    {
+      "id": "MOD_DECK_00",
+      "position": [
+        426.0671910039541,
+        176.48280899604572,
+        0
+      ],
+      "material": "MAT_DECK",
+      "triangles": 64
+    },
+    {
+      "id": "INT_HULL_00",
+      "position": [
+        426.0671910039541,
+        176.48280899604572,
+        0
+      ],
+      "material": "MAT_HULL",
+      "triangles": 3328
+    },
+    {
+      "id": "MOD_BLOCK_00",
+      "position": [
+        426.0671910039541,
+        176.48280899604572,
+        0
+      ],
+      "material": "MAT_BLOCK",
+      "triangles": 192
+    },
+    {
+      "id": "MOD_DECK_01",
+      "position": [
+        426.06719100395424,
+        1028.617191003954,
+        0
+      ],
+      "material": "MAT_DECK",
+      "triangles": 64
+    },
+    {
+      "id": "INT_HULL_01",
+      "position": [
+        426.06719100395424,
+        1028.617191003954,
+        0
+      ],
+      "material": "MAT_HULL",
+      "triangles": 3328
+    },
+    {
+      "id": "MOD_BLOCK_01",
+      "position": [
+        426.06719100395424,
+        1028.617191003954,
+        0
+      ],
+      "material": "MAT_BLOCK",
+      "triangles": 240
+    },
+    {
+      "id": "MOD_DECK_02",
+      "position": [
+        -426.0671910039541,
+        1028.6171910039543,
+        0
+      ],
+      "material": "MAT_DECK",
+      "triangles": 64
+    },
+    {
+      "id": "INT_HULL_02",
+      "position": [
+        -426.0671910039541,
+        1028.6171910039543,
+        0
+      ],
+      "material": "MAT_HULL",
+      "triangles": 3328
+    },
+    {
+      "id": "MOD_BLOCK_02",
+      "position": [
+        -426.0671910039541,
+        1028.6171910039543,
+        0
+      ],
+      "material": "MAT_BLOCK",
+      "triangles": 216
+    },
+    {
+      "id": "MOD_DECK_03",
+      "position": [
+        -426.0671910039543,
+        176.4828089960459,
+        0
+      ],
+      "material": "MAT_DECK",
+      "triangles": 64
+    },
+    {
+      "id": "INT_HULL_03",
+      "position": [
+        -426.0671910039543,
+        176.4828089960459,
+        0
+      ],
+      "material": "MAT_HULL",
+      "triangles": 3328
+    },
+    {
+      "id": "MOD_BLOCK_03",
+      "position": [
+        -426.0671910039543,
+        176.4828089960459,
+        0
+      ],
+      "material": "MAT_BLOCK",
+      "triangles": 300
+    }
   ],
   "colliders": [
-    {"id": "COL_WALL_00_00_0", "type": "box", "center": [0.0, 11.862499999999999, -47.449999999999996], "size": [29.58354450346605, 23.724999999999998, 3.796], "rotation": [0, 0, 0.0, 1.0]},
-    {"id": "COL_WALL_00_00_1", "type": "box", "center": [0.0, 11.862499999999999, 47.449999999999996], "size": [29.58354450346605, 23.724999999999998, 3.796], "rotation": [0, 0, 0.0, 1.0]},
-    {"id": "COL_FLOOR_00", "position": [426.0671910039541, 176.48280899604572, 0], "type": "mesh", "walkable": true, "triangles": 64},
-    {"id": "COL_FLOOR_01", "position": [426.06719100395424, 1028.617191003954, 0], "type": "mesh", "walkable": true, "triangles": 64},
-    {"id": "COL_FLOOR_02", "position": [-426.0671910039541, 1028.6171910039543, 0], "type": "mesh", "walkable": true, "triangles": 64},
-    {"id": "COL_FLOOR_03", "position": [-426.0671910039543, 176.4828089960459, 0], "type": "mesh", "walkable": true, "triangles": 64}
+    {
+      "id": "COL_WALL_00_00_0",
+      "type": "box",
+      "center": [
+        0.0,
+        11.862499999999999,
+        -47.449999999999996
+      ],
+      "size": [
+        29.58354450346605,
+        23.724999999999998,
+        3.796
+      ],
+      "rotation": [
+        0,
+        0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "id": "COL_WALL_00_00_1",
+      "type": "box",
+      "center": [
+        0.0,
+        11.862499999999999,
+        47.449999999999996
+      ],
+      "size": [
+        29.58354450346605,
+        23.724999999999998,
+        3.796
+      ],
+      "rotation": [
+        0,
+        0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "id": "COL_FLOOR_00",
+      "position": [
+        426.0671910039541,
+        176.48280899604572,
+        0
+      ],
+      "type": "mesh",
+      "walkable": true,
+      "triangles": 64
+    },
+    {
+      "id": "COL_FLOOR_01",
+      "position": [
+        426.06719100395424,
+        1028.617191003954,
+        0
+      ],
+      "type": "mesh",
+      "walkable": true,
+      "triangles": 64
+    },
+    {
+      "id": "COL_FLOOR_02",
+      "position": [
+        -426.0671910039541,
+        1028.6171910039543,
+        0
+      ],
+      "type": "mesh",
+      "walkable": true,
+      "triangles": 64
+    },
+    {
+      "id": "COL_FLOOR_03",
+      "position": [
+        -426.0671910039543,
+        176.4828089960459,
+        0
+      ],
+      "type": "mesh",
+      "walkable": true,
+      "triangles": 64
+    }
   ],
   "zones": [
-    {"id": "ZONE_00", "position": [426.0671910039541, 176.48280899604572, 0]},
-    {"id": "ZONE_01", "position": [426.06719100395424, 1028.617191003954, 0]},
-    {"id": "ZONE_02", "position": [-426.0671910039541, 1028.6171910039543, 0]},
-    {"id": "ZONE_03", "position": [-426.0671910039543, 176.4828089960459, 0]}
+    {
+      "id": "ZONE_00",
+      "position": [
+        426.0671910039541,
+        176.48280899604572,
+        0
+      ]
+    },
+    {
+      "id": "ZONE_01",
+      "position": [
+        426.06719100395424,
+        1028.617191003954,
+        0
+      ]
+    },
+    {
+      "id": "ZONE_02",
+      "position": [
+        -426.0671910039541,
+        1028.6171910039543,
+        0
+      ]
+    },
+    {
+      "id": "ZONE_03",
+      "position": [
+        -426.0671910039543,
+        176.4828089960459,
+        0
+      ]
+    }
   ],
   "spawns": [
-    {"id": "SPAWN_00", "position": [-7.395886125866513, 0.1, 0], "rotation": [0, 0, 0, 1]},
-    {"id": "SPAWN_01", "position": [7.395886125866513, 0.1, 0], "rotation": [0, 0, 0, 1]}
+    {
+      "id": "SPAWN_00",
+      "position": [
+        -7.395886125866513,
+        0.1,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0,
+        1
+      ]
+    },
+    {
+      "id": "SPAWN_01",
+      "position": [
+        7.395886125866513,
+        0.1,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0,
+        1
+      ]
+    }
   ],
   "markers": [],
   "materials": [
-    {"id": "MAT_DECK", "color": [0.45, 0.5, 0.55], "shader": "unlit", "vertexColor": "AO", "doubleSided": false},
-    {"id": "MAT_HULL", "color": [0.72, 0.78, 0.8], "shader": "unlit", "vertexColor": "AO", "doubleSided": false},
-    {"id": "MAT_BLOCK", "color": [0.52, 0.64, 0.73], "shader": "unlit", "vertexColor": "AO", "doubleSided": false},
-    {"id": "MAT_CUBE", "color": [1, 1, 1], "shader": "unlit", "vertexColor": "AO", "doubleSided": false},
-    {"id": "MAT_FIN", "color": [1, 1, 0], "shader": "unlit", "vertexColor": "AO", "doubleSided": false},
-    {"id": "MAT_X", "color": [1, 0, 0], "shader": "unlit", "vertexColor": "AO", "doubleSided": false},
-    {"id": "MAT_Y", "color": [0, 1, 0], "shader": "unlit", "vertexColor": "AO", "doubleSided": false},
-    {"id": "MAT_Z", "color": [0, 0, 1], "shader": "unlit", "vertexColor": "AO", "doubleSided": false},
-    {"id": "MAT_EXTRA_9", "color": [0.45, 0.5, 0.55], "shader": "unlit", "vertexColor": "AO", "doubleSided": false}
+    {
+      "id": "MAT_DECK",
+      "color": [
+        0.45,
+        0.5,
+        0.55
+      ],
+      "shader": "unlit",
+      "vertexColor": "AO",
+      "doubleSided": false
+    },
+    {
+      "id": "MAT_HULL",
+      "color": [
+        0.72,
+        0.78,
+        0.8
+      ],
+      "shader": "unlit",
+      "vertexColor": "AO",
+      "doubleSided": false
+    },
+    {
+      "id": "MAT_BLOCK",
+      "color": [
+        0.52,
+        0.64,
+        0.73
+      ],
+      "shader": "unlit",
+      "vertexColor": "AO",
+      "doubleSided": false
+    },
+    {
+      "id": "MAT_CUBE",
+      "color": [
+        1,
+        1,
+        1
+      ],
+      "shader": "unlit",
+      "vertexColor": "AO",
+      "doubleSided": false
+    },
+    {
+      "id": "MAT_FIN",
+      "color": [
+        1,
+        1,
+        0
+      ],
+      "shader": "unlit",
+      "vertexColor": "AO",
+      "doubleSided": false
+    },
+    {
+      "id": "MAT_X",
+      "color": [
+        1,
+        0,
+        0
+      ],
+      "shader": "unlit",
+      "vertexColor": "AO",
+      "doubleSided": false
+    },
+    {
+      "id": "MAT_Y",
+      "color": [
+        0,
+        1,
+        0
+      ],
+      "shader": "unlit",
+      "vertexColor": "AO",
+      "doubleSided": false
+    },
+    {
+      "id": "MAT_Z",
+      "color": [
+        0,
+        0,
+        1
+      ],
+      "shader": "unlit",
+      "vertexColor": "AO",
+      "doubleSided": false
+    },
+    {
+      "id": "MAT_EXTRA_9",
+      "color": [
+        0.45,
+        0.5,
+        0.55
+      ],
+      "shader": "unlit",
+      "vertexColor": "AO",
+      "doubleSided": false
+    },
+    {
+      "id": "MAT_EXTRA_10",
+      "color": [
+        0.45,
+        0.5,
+        0.55
+      ],
+      "shader": "unlit",
+      "vertexColor": "AO",
+      "doubleSided": false
+    },
+    {
+      "id": "MAT_EXTRA_11",
+      "color": [
+        0.45,
+        0.5,
+        0.55
+      ],
+      "shader": "unlit",
+      "vertexColor": "AO",
+      "doubleSided": false
+    },
+    {
+      "id": "MAT_EXTRA_12",
+      "color": [
+        0.45,
+        0.5,
+        0.55
+      ],
+      "shader": "unlit",
+      "vertexColor": "AO",
+      "doubleSided": false
+    },
+    {
+      "id": "MAT_EXTRA_13",
+      "color": [
+        0.45,
+        0.5,
+        0.55
+      ],
+      "shader": "unlit",
+      "vertexColor": "AO",
+      "doubleSided": false
+    }
   ],
   "textures": [],
-  "expected": {"objects": 23, "triangles": 14516, "renderers": 12, "slots": 12, "materials": 3, "colliderTriangles": 256, "largestProxy": 64},
-  "bounds": {"min": [-650.0, -47.450000000000045, -47.449999999999996], "max": [650.0, 1252.55, 47.449999999999996]}
+  "expected": {
+    "objects": 23,
+    "triangles": 14516,
+    "renderers": 12,
+    "slots": 12,
+    "materials": 3,
+    "colliderTriangles": 256,
+    "largestProxy": 64
+  },
+  "bounds": {
+    "min": [
+      -650.0,
+      -47.450000000000045,
+      -47.449999999999996
+    ],
+    "max": [
+      650.0,
+      1252.55,
+      47.449999999999996
+    ]
+  }
 }
